@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MediaDownloader - alat sederhana untuk mengunduh media publik yang memang boleh kamu simpan.">
+  <title>MediaDownloader — Save what you're allowed to keep</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: #111827;
+      --panel-2: #151f31;
+      --line: rgba(148,163,184,.16);
+      --muted: #9aa8bd;
+      --text: #f8fafc;
+      --blue: #5b8cff;
+      --cyan: #46d8df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(54,101,205,.24), transparent 55%),
+        radial-gradient(ellipse at 100% 60%, rgba(26,169,184,.08), transparent 35%),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 36px)); margin: 0 auto; }
+    header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.4px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      background: linear-gradient(135deg, #5b8cff, #35c8d2); color: #06101e;
+      box-shadow: 0 8px 28px rgba(72,139,255,.24);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; margin-top: 2px; }
+    .nav-note { color: var(--muted); font-size: 13px; }
+    .hero { text-align: center; padding: 78px 0 42px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+      border: 1px solid rgba(91,140,255,.28); border-radius: 999px;
+      color: #b9ceff; background: rgba(43,91,185,.12); font-size: 12px; font-weight: 700;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #50dfb0; box-shadow: 0 0 12px #50dfb0; }
+    h1 { margin: 22px 0 14px; font-size: clamp(38px, 7vw, 66px); line-height: 1.04; letter-spacing: -2.8px; }
+    h1 span { background: linear-gradient(90deg, #91b5ff, #51dce0); color: transparent; background-clip: text; }
+    .lead { max-width: 610px; margin: 0 auto; color: var(--muted); line-height: 1.7; font-size: 16px; }
+    .download-card {
+      max-width: 760px; margin: 34px auto 0; padding: 10px; display: flex; gap: 10px;
+      border: 1px solid rgba(148,163,184,.24); border-radius: 18px;
+      background: rgba(17,24,39,.88); box-shadow: 0 22px 70px rgba(0,0,0,.34);
+    }
+    .url-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 12px; }
+    .url-wrap svg { flex: 0 0 auto; color: #8093b2; }
+    input {
+      width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text);
+      background: transparent; font: inherit; font-size: 15px; padding: 14px 0;
+    }
+    input::placeholder { color: #728098; }
+    button {
+      border: 0; border-radius: 12px; padding: 0 23px; display: inline-flex; align-items: center;
+      justify-content: center; gap: 9px; color: #07111f; font-weight: 800; font-size: 14px;
+      background: linear-gradient(110deg, #8eb2ff, #55dbe0); cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    button:focus-visible, input:focus-visible { outline: 2px solid #8eb2ff; outline-offset: 3px; }
+    .hint { margin-top: 12px; color: #8190a8; font-size: 12px; }
+    .flash { max-width: 760px; margin: 12px auto 0; padding: 13px 16px; border-radius: 12px; text-align: left; font-size: 13px; }
+    .flash.error { color: #fecaca; background: rgba(127,29,29,.34); border: 1px solid rgba(248,113,113,.22); }
+    .platforms { margin: 42px auto 0; max-width: 760px; }
+    .platform-label { color: #7f8da4; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 15px; }
+    .platform-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .platform {
+      display: flex; align-items: center; gap: 8px; padding: 10px 13px;
+      border: 1px solid var(--line); border-radius: 12px; color: #d7e0ef;
+      background: rgba(17,24,39,.58); font-size: 12px; font-weight: 650;
+    }
+    .platform svg { color: #91b5ff; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 72px 0 0; }
+    .feature { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(17,24,39,.62); }
+    .feature-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: #9dbbff; background: rgba(91,140,255,.13); }
+    .feature h3 { margin: 15px 0 7px; font-size: 14px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .notice {
+      margin: 28px 0 56px; padding: 17px 19px; display: flex; align-items: flex-start; gap: 12px;
+      border: 1px solid rgba(234,179,8,.18); border-radius: 14px; background: rgba(120,83,12,.10);
+      color: #c6b98f; font-size: 12px; line-height: 1.7;
+    }
+    .notice strong { color: #ead69a; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: #75839a; font-size: 11px; }
+    footer .foot-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .hero { padding-top: 58px; }
+      h1 { letter-spacing: -1.7px; }
+      .download-card { flex-direction: column; padding: 9px; }
+      .url-wrap { min-height: 48px; }
+      button { min-height: 49px; }
+      .features { grid-template-columns: 1fr; margin-top: 48px; }
+      .nav-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/" aria-label="MediaDownloader beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>MediaDownloader<small>DOWNLOAD TOOLKIT</small></span>
+      </a>
+      <div class="nav-note">Simple · Fast · Responsible</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> TOOL DOWNLOAD MEDIA</div>
+        <h1>Simpan media,<br><span>dengan mudah.</span></h1>
+        <p class="lead">Tempel tautan publik dari platform yang didukung untuk memproses media yang memang boleh kamu unduh.</p>
+
+        <form class="download-card" action="{{ url_for('download') }}" method="post">
+          <div class="url-wrap">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="url" name="url" placeholder="Tempel URL video atau foto di sini..." aria-label="URL media" required>
+          </div>
+          <button type="submit">
+            Download
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <div class="hint">Tidak perlu memasukkan password atau login akun media sosial.</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <div class="platforms">
+          <div class="platform-label">Platform yang dicoba didukung</div>
+          <div class="platform-list">
+            <div class="platform">▶ YouTube</div>
+            <div class="platform">♪ TikTok</div>
+            <div class="platform">◎ Instagram</div>
+            <div class="platform">f Facebook</div>
+            <div class="platform">𝕏 X / Twitter</div>
+            <div class="platform">▧ Pinterest</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Keunggulan">
+        <article class="feature">
+          <div class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Alur sederhana</h3>
+          <p>Tempel tautan, tekan download, lalu tunggu proses selesai jika sumber mendukung.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Tanpa login</h3>
+          <p>Aplikasi starter ini tidak meminta password atau cookie akun media sosial.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Project terbuka</h3>
+          <p>Dibangun dengan Python Flask dan dapat kamu pelajari serta kembangkan.</p>
+        </article>
+      </section>
+
+      <aside class="notice">
+        <span aria-hidden="true">ⓘ</span>
+        <div><strong>Gunakan dengan bertanggung jawab.</strong> Unduh hanya konten milikmu sendiri atau yang pemiliknya mengizinkan. Dukungan tiap platform dapat berubah dan tidak semua tautan akan berhasil. Aplikasi ini tidak membuka akun privat, melewati DRM, atau mengakali pembatasan akses.</div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <span>© 2026 MediaDownloader · Project belajar Python Flask</span>
+        <span>Made for learning and responsible use.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
